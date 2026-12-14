@@ -1,0 +1,110 @@
+{
+  "id": "apick-new-business-radar",
+  "bin": "new-business-radar",
+  "title": "신규 개업 사업체 레이더",
+  "description": "신규 개업 사업체를 지역별로 모아 지난 실행과 비교해 새로 나타난 곳만 알려 줍니다.",
+  "usage": "",
+  "input": {
+    "type": "none"
+  },
+  "options": [
+    {
+      "name": "sido",
+      "help": "시·도 (예: 서울특별시)"
+    },
+    {
+      "name": "sigungu",
+      "help": "시·군·구"
+    },
+    {
+      "name": "keyword",
+      "help": "상호·업종 검색어"
+    },
+    {
+      "name": "page",
+      "help": "쪽 번호",
+      "default": "1"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/biz_search_fresh",
+      "params": {
+        "keyword": "{opt.keyword}",
+        "sido": "{opt.sido}",
+        "sigungu": "{opt.sigungu}",
+        "page": "{opt.page}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "상호",
+      "path": [
+        "name"
+      ]
+    },
+    {
+      "name": "사업자번호",
+      "path": [
+        "biz_no"
+      ]
+    },
+    {
+      "name": "대표",
+      "path": [
+        "ceo_name"
+      ]
+    },
+    {
+      "name": "주소",
+      "path": [
+        "addr"
+      ]
+    },
+    {
+      "name": "업종",
+      "path": [
+        "industry_name"
+      ]
+    },
+    {
+      "name": "상태",
+      "path": [
+        "status_label"
+      ]
+    },
+    {
+      "name": "설립",
+      "path": [
+        "founded_at"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "items"
+    ]
+  },
+  "summary": [
+    {
+      "type": "changed",
+      "title": "새로 나타난 사업체"
+    },
+    {
+      "type": "count_by",
+      "col": "업종"
+    }
+  ],
+  "watch": {
+    "key": [
+      "사업자번호"
+    ],
+    "fields": [
+      "상태"
+    ],
+    "markFirstRun": true
+  },
+  "noInputColumn": true
+}
